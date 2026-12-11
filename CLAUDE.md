@@ -11,6 +11,8 @@ dimensional-shipping-plugin.php   # Entire plugin — one file
 ttrp-common/                      # Shared ttrp.gr library: updates + "All Plugins" page (synced from the update server repo; never edit)
 assets/
   ttrp-logo.svg                   # Admin menu icon
+tests/
+  run.php, stubs.php              # php tests/run.php: loads the plugin file with WP/WC stand-ins, checks compute_cost() and calculate_shipping()
 languages/
   dimensional-shipping.pot        # Translation template (update after string changes)
   dimensional-shipping-el.po      # Greek translation source
@@ -24,6 +26,7 @@ CLAUDE.md                         # This file
 
 ## Key conventions
 
+- **Tests** — `php tests/run.php`; add a case when the calculation or a setting changes.
 - **One file** — keep all logic in `dimensional-shipping-plugin.php`. Do not split into includes unless the file grows substantially.
 - **No build tooling** — plain PHP, no Composer, no npm. Don't introduce them unless explicitly asked.
 - **WordPress coding standards** — use `esc_html_e()` / `esc_html__()` for output, never raw `_e()` / `__()` in HTML context.
@@ -79,4 +82,4 @@ Proposals from a suite-wide review, **not yet approved or scheduled** — discus
 1. **Billable weight** — use max(actual weight, volumetric weight), as couriers bill.
 2. **Weight bands** — cost table by weight range instead of a flat multiplier.
 3. **Admin breakdown** of how a rate was calculated (debug view).
-- **Tests + CI (suite item S1)** — port the zero-dependency runner (`tests/run.php`, `tests/stubs.php`) and `.github/workflows/tests.yml` (PHP lint + tests on 7.4 / 8.1 / 8.2) from `woo-tet-acs-tracking`. Extract pure logic into testable functions first; aim for 10–20 tests on the decisions that matter.
+- ~~Tests + CI (suite item S1)~~ — shipped in 1.7.6 (`php tests/run.php`, `.github/workflows/tests.yml`).

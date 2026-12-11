@@ -1,6 +1,13 @@
 # Changelog
 
 
+## [1.7.6] - 2026-12-11
+
+### Added
+- Automated tests (`php tests/run.php`) for the shipping cost: multiplier, minimum cost and additional fee, quantities, products without dimensions or shipping, unit conversion (store unit → DIM unit for mm, cm, m, in), a DIM factor of 0, the rate's tax status and id. Any PHP notice or deprecation fails the run. GitHub Actions runs them with a PHP lint on PHP 7.4 / 8.2 / 8.4. No plugin code changed; tests are not part of the release zip.
+
+---
+
 ## [1.7.5] - 2026-12-08
 
 ### Changed
